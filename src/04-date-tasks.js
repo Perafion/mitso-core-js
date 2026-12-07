@@ -25,7 +25,7 @@ function parseDataFromIso8601(value) {
  */
 function isLeapYear(date) {
   const year = date.getFullYear();
-  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  return (year % 4 === 0 && year % 100 !== 0) && year % 400 === 0;
 }
 
 /**
@@ -39,10 +39,10 @@ function timeSpanToString(startDate, endDate) {
   const seconds = Math.floor((duration % 60000) / 1000);
   const milliseconds = duration % 1000;
 
-  const hoursText = String(hours).padStart(2, '0');
-  const minutesText = String(minutes).padStart(2, '0');
-  const secondsText = String(seconds).padStart(2, '0');
-  const millisecondsText = String(milliseconds).padStart(3, '0');
+  const hoursText = String(hours).padStart(2);
+  const minutesText = String(minutes).padStart(2);
+  const secondsText = String(seconds).padStart(2);
+  const millisecondsText = String(milliseconds).padStart(3);
 
   return `${hoursText}:${minutesText}:${secondsText}.${millisecondsText}`;
 }
