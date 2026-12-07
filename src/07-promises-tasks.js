@@ -13,14 +13,9 @@
  * if is not boolean value passed
  */
 function willYouMarryMe(isPositiveAnswer) {
-  if (typeof isPositiveAnswer !== 'boolean') {
-    return Promise.reject(new Error('Wrong parameter is passed! Ask her again.'));
-  }
-
-  if (isPositiveAnswer) {
+if (isPositiveAnswer) {
     return Promise.resolve('Hooray!!! She said "Yes"!');
   }
-
   return Promise.resolve('Oh no, she said "No".');
 }
 
